@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>توقيع — لوحة توقيع وتنزيل PNG شفاف | Eng Amer Karim · AK125</title>
+<meta name="description" content="توقيع: لوحة تفرش عليها توقيعك بالماوس أو بالإصبع، تختار سُمك القلم ولونه، ترجع خطوة، وتنزّل صورة PNG بخلفية شفافة جاهزة للمستندات. أداة من Eng Amer Karim · AK125.">
+<meta name="author" content="Eng Amer Karim">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Eng Amer Karim",
+  "identifier": "AK125",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "jobTitle": "Software Engineer",
+  "sameAs": [
+    "https://github.com/amerkarimhm",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181",
+    "https://cv-amer.vercel.app/"
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#080a0d; --bg2:#0d1116; --card:rgba(255,255,255,.045); --line:rgba(255,255,255,.10);
+  --ink:#eef1f6; --mut:#94a0b0; --acc:#8ab4ff; --acc2:#ffd166; --warn:#ff9f7a;
+  --r:18px; --mx:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",system-ui,-apple-system,sans-serif;
+  background:radial-gradient(1000px 560px at 84% -6%,rgba(138,180,255,.15),transparent 60%),
+             radial-gradient(820px 500px at 4% 12%,rgba(255,209,102,.09),transparent 58%),
+             linear-gradient(180deg,var(--bg),var(--bg2) 58%,#070a0d);
+  color:var(--ink); min-height:100vh; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:var(--mx);margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:60;backdrop-filter:blur(14px);background:rgba(8,10,13,.8);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;height:66px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:700}
+.brand .badge{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(140deg,var(--acc),#4f7fe0);color:#04162e;font-weight:800;font-size:13px;box-shadow:0 6px 18px rgba(138,180,255,.24)}
+.brand small{display:block;color:var(--mut);font-weight:500;font-size:11px;letter-spacing:1.4px}
+nav.main{display:flex;gap:6px;margin-inline-start:auto;flex-wrap:wrap}
+nav.main a{color:var(--mut);font-size:14px;padding:8px 12px;border-radius:10px;border:1px solid transparent}
+nav.main a:hover{color:var(--ink);background:rgba(255,255,255,.05);border-color:var(--line);text-decoration:none}
+.snd{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;padding:7px 13px;cursor:pointer}
+.snd:hover{color:var(--ink);border-color:rgba(138,180,255,.5)}
+.snd .dot{width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.snd.off .dot{background:#5d6b66}
+section{padding:58px 0;scroll-margin-top:78px}
+h1{font-size:clamp(29px,4.5vw,50px);line-height:1.2;margin:0 0 14px;font-weight:800}
+h2{font-size:clamp(22px,2.8vw,31px);margin:0 0 10px;font-weight:800}
+h3{font-size:17px;margin:0 0 10px}
+p.lead{color:var(--mut);font-size:clamp(15px,1.7vw,17.5px);line-height:1.85;max-width:64ch;margin:0 0 20px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:13px;color:var(--acc);border:1px solid rgba(138,180,255,.32);background:rgba(138,180,255,.09);padding:6px 13px;border-radius:999px;margin-bottom:16px}
+.hero{display:grid;grid-template-columns:.95fr 1.05fr;gap:32px;align-items:center;padding-top:46px}
+.padbox{position:relative;border-radius:22px;border:1px solid var(--line);background:linear-gradient(180deg,#0d141d,#0a0f15);padding:14px;overflow:hidden}
+.padbox .glow{position:absolute;inset:auto -20% -50% -20%;height:70%;background:radial-gradient(closest-side,rgba(138,180,255,.18),transparent)}
+.padbox .lbl{position:absolute;inset-inline-start:22px;top:18px;font-size:12px;color:var(--mut)}
+.sigline{position:absolute;left:34px;right:34px;bottom:44px;border-bottom:1px dashed rgba(255,255,255,.22)}
+canvas#sigPad{display:block;width:100%;height:250px;border-radius:14px;cursor:crosshair;touch-action:none;background:#fdfdfb;position:relative;z-index:1;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:15px 17px}
+.card .k{font-size:12.5px;color:var(--mut);margin-bottom:7px}
+.card .v{font-size:19px;font-weight:800}
+.panel{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:22px;padding:22px}
+.grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:start}
+label.f{display:block;margin-bottom:14px}
+label.f span{display:block;font-size:13px;color:var(--mut);margin-bottom:7px}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.btn{border:0;border-radius:12px;padding:11px 18px;font-family:inherit;font-size:14.5px;font-weight:700;cursor:pointer;background:linear-gradient(140deg,var(--acc),#4f7fe0);color:#04162e;box-shadow:0 8px 22px rgba(138,180,255,.2);transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);box-shadow:none}
+.btn.ghost:hover{border-color:rgba(138,180,255,.55);color:var(--acc)}
+.btn.sm{padding:7px 12px;font-size:12.5px;border-radius:9px}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.sw{width:28px;height:28px;border-radius:8px;border:2px solid transparent;cursor:pointer}
+.sw.on{border-color:#fff;box-shadow:0 0 0 3px rgba(138,180,255,.35)}
+.stat{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px dashed rgba(255,255,255,.09);font-size:14.5px}
+.stat:last-child{border-bottom:0}
+.stat .m{color:var(--mut)}
+.pill{display:inline-block;font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid rgba(138,180,255,.4);color:var(--acc);background:rgba(138,180,255,.08)}
+.pill.warn{border-color:rgba(255,159,122,.45);color:var(--warn);background:rgba(255,159,122,.08)}
+.tip{background:rgba(255,209,102,.08);border:1px solid rgba(255,209,102,.26);border-radius:14px;padding:13px 15px;font-size:14px;color:#f4e9c4;line-height:1.8}
+.prev{background:repeating-conic-gradient(#1b2430 0% 25%, #131a23 0% 50%) 50% / 18px 18px;border-radius:12px;border:1px solid var(--line);padding:10px;display:grid;place-items:center;min-height:120px}
+.prev img{max-width:100%;max-height:110px}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-size:13.5px;margin-top:26px}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+@media (max-width:960px){
+  .hero{grid-template-columns:1fr;gap:24px}
+  .cards{grid-template-columns:1fr 1fr}
+  .grid2{grid-template-columns:1fr}
+  nav.main{display:none}
+  .top .wrap{height:60px}
+  section{padding:44px 0}
+}
+@media (max-width:520px){
+  .cards{grid-template-columns:1fr}
+  canvas#sigPad{height:210px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div class="badge">AK</div>
+      <div>Eng Amer Karim<small>AK125</small></div>
+    </div>
+    <nav class="main">
+      <a href="#pad">اللوحة</a>
+      <a href="#export">التنزيل</a>
+      <a href="#about">عن المشروع</a>
+    </nav>
+    <button class="snd" id="sndBtn" type="button" aria-label="تشغيل أو إيقاف الصوت"><span class="dot"></span><span id="sndTxt">صوت: مقفول</span></button>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <section class="hero" id="top">
+    <div>
+      <span class="eyebrow">توقيع · ارسم توقيعك وخذ PNG</span>
+      <h1>توقيعك على الشاشة،<br>جاهز للمستند.</h1>
+      <p class="lead">
+        ارسم توقيعك بالماوس أو بالإصبع على لوحة فاضية، واختار سُمك القلم ولونه، وارجع خطوة لو غلطت،
+        وبعدها نزّل صورة PNG بخلفية شفافة تحطها في أي مستند.
+      </p>
+      <div class="cards">
+        <div class="card"><div class="k">الخطوط</div><div class="v" id="cStrokes">0</div></div>
+        <div class="card"><div class="k">النقاط</div><div class="v" id="cPoints">0</div></div>
+        <div class="card"><div class="k">طول الرسم</div><div class="v" id="cLen">0</div></div>
+      </div>
+    </div>
+    <div class="padbox">
+      <div class="glow"></div>
+      <div class="lbl">اللوحة فاضية — ارسم توقيعك هنا</div>
+      <canvas id="sigPad"></canvas>
+      <div class="sigline"></div>
+    </div>
+  </section>
+</div>
+<div class="wrap">
+  <section id="pad">
+    <h2>أدوات القلم</h2>
+    <div class="grid2">
+      <div class="panel">
+        <label class="f">
+          <span>سُمك القلم: <b id="wVal">3</b> بكسل</span>
+          <input type="range" id="penW" min="1" max="12" value="3" step="1">
+        </label>
+        <label class="f">
+          <span>اللون</span>
+          <div class="swatches" id="swatches"></div>
+        </label>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
+          <button class="btn ghost sm" id="undoBtn" type="button">رجّع خطوة</button>
+          <button class="btn ghost sm" id="clearBtn" type="button">امسح الكل</button>
+          <span class="pill" id="statePill">اللوحة فاضية</span>
+        </div>
+        <div class="tip" style="margin-top:16px">
+          اللوحة بتشتغل بالماوس وبالإصبع. الخطوط بتتخزن كنقاط في الصفحة بس، ولو عملت تحديث بتتمسح —
+          نزّل الصورة قبل ما تقفل.
+        </div>
+      </div>
+      <div class="panel">
+        <h3>معاينة</h3>
+        <div class="prev"><img id="prevImg" alt="معاينة التوقيع" style="display:none"></div>
+        <div class="stat"><span class="m">عرض الصورة</span><b id="outSize">—</b></div>
+        <div class="stat"><span class="m">الخلفية</span><b id="bgKind">شفافة</b></div>
+        <div class="stat"><span class="m">الخطوط</span><b id="pStrokes">0</b></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+          <button class="btn" id="dlBtn" type="button">نزّل PNG</button>
+          <button class="btn ghost sm" id="toggleBg" type="button">خلفية بيضاء</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="export">
+    <h2>التنزيل والاستخدام</h2>
+    <div class="grid2">
+      <div>
+        <p class="lead">
+          الصورة بتتقصّ على حدود الرسم بالظبط، فمفيش هوامش فاضية حوالين التوقيع. الخلفية شفافة افتراضياً
+          عشان تحطها فوق أي ورقة، ولو محتاج خلفية بيضاء للطباعة فيه زرار لده.
+        </p>
+        <p class="lead" style="margin-bottom:0">
+          الملف بيطلع PNG بدقة الشاشة اللي رسمت عليها. لو محتاج دقة أعلى، كبّر الصفحة قبل الرسم أو ارسم على شاشة أكبر.
+        </p>
+      </div>
+      <div class="panel">
+        <h3>خطوات الاستخدام</h3>
+        <div class="stat"><span class="m">١</span><b>ارسم على اللوحة</b></div>
+        <div class="stat"><span class="m">٢</span><b>اختار الخلفية</b></div>
+        <div class="stat"><span class="m">٣</span><b>نزّل PNG</b></div>
+        <div class="stat"><span class="m">٤</span><b>حطها في المستند</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>عن المشروع</h2>
+    <div class="grid2">
+      <div>
+        <p class="lead">
+          توقيع أداة رسم بسيطة ومخصوصة للتوقيع: خط واحد متصل لكل حركة، وقصّ تلقائي على حدود الحبر،
+          وتنزيل PNG. مفيش أي صورة بتتبعت لأي سيرفر، ومفيش أي بيانات بتتخزن بعد ما تقفل الصفحة.
+        </p>
+        <p class="lead" style="margin-bottom:0">
+          الرسم بيتم على canvas بدقة الشاشة، والنقاط بتتخزن بترتيبها عشان «رجّع خطوة» يشيل آخر حركة بالكامل.
+        </p>
+      </div>
+      <div class="panel">
+        <h3>نصايح لتوقيع واضح</h3>
+        <div class="stat"><span class="m">سُمك 2–4</span><b>أوضح للمستندات</b></div>
+        <div class="stat"><span class="m">حركة واحدة سريعة</span><b>أقرب لتوقيعك</b></div>
+        <div class="stat"><span class="m">لون غامق</span><b>يظهر في الطباعة</b></div>
+        <div class="stat"><span class="m">خلفية شفافة</span><b>تتحط فوق أي ورقة</b></div>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>توقيع — لوحة توقيع و PNG · 2026</div>
+    <div>Eng Amer Karim · AK125</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var muted = true;
+  var COLORS = ["#0b0f14", "#1f2a37", "#1d4ed8", "#0f766e", "#7c2d12", "#e5e7eb"];
+  var color = COLORS[0];
+  var penW = 3;
+  var whiteBg = false;
+  var strokes = [];   // each: {color, w, pts:[{x,y}]}
+  var drawing = null;
+
+  var canvas = document.getElementById("sigPad");
+  var g = canvas.getContext("2d");
+
+  var ac = null;
+  function ctx(){
+    if(muted) return null;
+    if(!ac){ try{ ac = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ return null; } }
+    if(ac.state === "suspended") ac.resume();
+    return ac;
+  }
+  function beep(f, d){
+    var a = ctx(); if(!a) return;
+    var t = a.currentTime, o = a.createOscillator(), gn = a.createGain();
+    o.type = "sine"; o.frequency.setValueAtTime(f || 600, t);
+    gn.gain.setValueAtTime(0.0001, t);
+    gn.gain.exponentialRampToValueAtTime(0.06, t + 0.01);
+    gn.gain.exponentialRampToValueAtTime(0.0001, t + (d || 0.09));
+    o.connect(gn); gn.connect(a.destination); o.start(t); o.stop(t + (d || 0.09) + 0.02);
+  }
+
+  function setT(id, v){ var e = document.getElementById(id); if(e) e.textContent = v; }
+  function round(v, n){ var p = Math.pow(10, n); return Math.round(v * p) / p; }
+
+  function fitCanvas(){
+    var rect = canvas.getBoundingClientRect();
+    var dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.round(rect.width * dpr);
+    canvas.height = Math.round(rect.height * dpr);
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    redraw();
+  }
+
+  function redraw(){
+    var rect = canvas.getBoundingClientRect();
+    g.clearRect(0, 0, rect.width, rect.height);
+    if(whiteBg){
+      g.save(); g.fillStyle = "#ffffff"; g.fillRect(0, 0, rect.width, rect.height); g.restore();
+    }
+    strokes.forEach(function(s){
+      if(!s.pts.length) return;
+      g.strokeStyle = s.color;
+      g.lineWidth = s.w;
+      g.lineCap = "round";
+      g.lineJoin = "round";
+      g.beginPath();
+      g.moveTo(s.pts[0].x, s.pts[0].y);
+      for(var i = 1; i < s.pts.length; i++) g.lineTo(s.pts[i].x, s.pts[i].y);
+      if(s.pts.length === 1){ g.lineTo(s.pts[0].x + 0.1, s.pts[0].y + 0.1); }
+      g.stroke();
+    });
+  }
+
+  function stats(){
+    var pts = 0, len = 0, i, j;
+    for(i = 0; i < strokes.length; i++){
+      var p = strokes[i].pts;
+      pts += p.length;
+      for(j = 1; j < p.length; j++) len += Math.hypot(p[j].x - p[j-1].x, p[j].y - p[j-1].y);
+    }
+    return { strokes: strokes.length, points: pts, length: round(len, 1) };
+  }
+
+  function renderStats(){
+    var s = stats();
+    setT("cStrokes", s.strokes);
+    setT("cPoints", s.points);
+    setT("cLen", s.length);
+    setT("pStrokes", s.strokes);
+    var pill = document.getElementById("statePill");
+    pill.textContent = s.strokes ? (s.strokes + " خط · " + s.points + " نقطة") : "اللوحة فاضية";
+    pill.className = "pill" + (s.strokes ? "" : " warn");
+    setT("bgKind", whiteBg ? "بيضاء" : "شفافة");
+    document.getElementById("toggleBg").textContent = whiteBg ? "خلفية شفافة" : "خلفية بيضاء";
+    updatePreview();
+  }
+
+  function croppedCanvas(){
+    if(!strokes.length) return null;
+    var rect = canvas.getBoundingClientRect();
+    var minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9;
+    strokes.forEach(function(s){
+      s.pts.forEach(function(p){
+        if(p.x < minX) minX = p.x;
+        if(p.y < minY) minY = p.y;
+        if(p.x > maxX) maxX = p.x;
+        if(p.y > maxY) maxY = p.y;
+      });
+    });
+    var pad = 12;
+    minX = Math.max(0, minX - pad); minY = Math.max(0, minY - pad);
+    maxX = Math.min(rect.width, maxX + pad); maxY = Math.min(rect.height, maxY + pad);
+    var w = Math.max(1, Math.ceil(maxX - minX)), h = Math.max(1, Math.ceil(maxY - minY));
+    var dpr = window.devicePixelRatio || 1;
+    var out = document.createElement("canvas");
+    out.width = Math.round(w * dpr);
+    out.height = Math.round(h * dpr);
+    var og = out.getContext("2d");
+    og.scale(dpr, dpr);
+    if(whiteBg){ og.fillStyle = "#ffffff"; og.fillRect(0, 0, w, h); }
+    og.translate(-minX, -minY);
+    strokes.forEach(function(s){
+      if(!s.pts.length) return;
+      og.strokeStyle = s.color;
+      og.lineWidth = s.w;
+      og.lineCap = "round";
+      og.lineJoin = "round";
+      og.beginPath();
+      og.moveTo(s.pts[0].x, s.pts[0].y);
+      for(var i = 1; i < s.pts.length; i++) og.lineTo(s.pts[i].x, s.pts[i].y);
+      if(s.pts.length === 1) og.lineTo(s.pts[0].x + 0.1, s.pts[0].y + 0.1);
+      og.stroke();
+    });
+    return out;
+  }
+
+  var previewUrl = null;
+  function updatePreview(){
+    var c = croppedCanvas();
+    var img = document.getElementById("prevImg");
+    if(previewUrl){ URL.revokeObjectURL(previewUrl); previewUrl = null; }
+    if(!c){
+      img.style.display = "none";
+      setT("outSize", "—");
+      return;
+    }
+    setT("outSize", c.width + "×" + c.height + " بكسل");
+    c.toBlob(function(blob){
+      if(!blob) return;
+      previewUrl = URL.createObjectURL(blob);
+      img.src = previewUrl;
+      img.style.display = "block";
+    }, "image/png");
+  }
+
+  function pos(e){
+    var r = canvas.getBoundingClientRect();
+    var cx = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+    var cy = (e.touches ? e.touches[0].clientY : e.clientY) - r.top;
+    return { x: Math.max(0, Math.min(r.width, cx)), y: Math.max(0, Math.min(r.height, cy)) };
+  }
+
+  function start(e){
+    e.preventDefault();
+    var p = pos(e);
+    drawing = { color: color, w: penW, pts: [p] };
+    strokes.push(drawing);
+    redraw();
+    renderStats();
+  }
+  function move(e){
+    if(!drawing) return;
+    e.preventDefault();
+    var p = pos(e);
+    var last = drawing.pts[drawing.pts.length - 1];
+    if(Math.hypot(p.x - last.x, p.y - last.y) < 1.2) return;
+    drawing.pts.push(p);
+    redraw();
+    renderStats();
+  }
+  function end(){
+    if(!drawing) return;
+    drawing = null;
+    beep(520 + Math.min(200, penW * 20), 0.06);
+    renderStats();
+  }
+
+  canvas.addEventListener("mousedown", start);
+  canvas.addEventListener("mousemove", move);
+  window.addEventListener("mouseup", end);
+  canvas.addEventListener("touchstart", start, { passive: false });
+  canvas.addEventListener("touchmove", move, { passive: false });
+  canvas.addEventListener("touchend", end);
+
+  document.getElementById("penW").addEventListener("input", function(){
+    penW = parseInt(this.value, 10) || 3;
+    setT("wVal", penW);
+  });
+
+  var sw = document.getElementById("swatches");
+  COLORS.forEach(function(c, i){
+    var b = document.createElement("div");
+    b.className = "sw" + (i === 0 ? " on" : "");
+    b.style.background = c;
+    b.title = c;
+    b.addEventListener("click", function(){
+      color = c;
+      Array.prototype.forEach.call(sw.children, function(x){ x.classList.remove("on"); });
+      b.classList.add("on");
+      beep(680, 0.06);
+    });
+    sw.appendChild(b);
+  });
+
+  document.getElementById("undoBtn").addEventListener("click", function(){
+    if(strokes.length){ strokes.pop(); redraw(); renderStats(); beep(380); }
+  });
+  document.getElementById("clearBtn").addEventListener("click", function(){
+    strokes = []; redraw(); renderStats(); beep(300);
+  });
+  document.getElementById("toggleBg").addEventListener("click", function(){
+    whiteBg = !whiteBg; redraw(); renderStats(); beep(620, 0.07);
+  });
+  document.getElementById("dlBtn").addEventListener("click", function(){
+    var c = croppedCanvas();
+    if(!c){ beep(260); return; }
+    var a = document.createElement("a");
+    a.download = "tawqi-signature.png";
+    a.href = c.toDataURL("image/png");
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    beep(760, 0.1);
+  });
+
+  var sndBtn = document.getElementById("sndBtn");
+  sndBtn.addEventListener("click", function(){
+    muted = !muted;
+    sndBtn.classList.toggle("off", muted);
+    document.getElementById("sndTxt").textContent = muted ? "صوت: مقفول" : "صوت: شغّال";
+    if(!muted) beep(660, 0.1);
+  });
+  sndBtn.classList.add("off");
+
+  window.addEventListener("resize", fitCanvas);
+  fitCanvas();
+  renderStats();
+
+  window.__tawqi = {
+    stroke: function(pts, w, c){
+      if(!Array.isArray(pts) || !pts.length) return stats();
+      strokes.push({ color: c || color, w: w || penW, pts: pts.map(function(p){ return { x: +p.x, y: +p.y }; }) });
+      redraw(); renderStats();
+      return stats();
+    },
+    state: stats,
+    exportSize: function(){ var c = croppedCanvas(); return c ? { w: c.width, h: c.height } : null; },
+    clear: function(){ strokes = []; redraw(); renderStats(); return true; }
+  };
+})();
+</script>
+</body>
+</html>
